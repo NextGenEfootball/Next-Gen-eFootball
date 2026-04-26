@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Next Gen eFootball</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f0f0f;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h2 {
+      color: #00ffcc;
+    }
+
+    input, select {
+      width: 90%;
+      padding: 12px;
+      margin: 8px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+    }
+
+    button {
+      width: 90%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: none;
+      background: #ff3b3b;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #ff0000;
+    }
+
+    #status {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>🏆 Next Gen eFootball Tournament</h2>
+
+<input type="text" id="name" placeholder="Team Name">
+<input type="text" id="phone" placeholder="Mobile Number">
+<input type="text" id="gameid" placeholder="Game ID">
+
+<select id="slot">
+  <option value="arg">🇦🇷 Argentina</option>
+  <option value="bra">🇧🇷 Brazil</option>
+  <option value="fra">🇫🇷 France</option>
+  <option value="ger">🇩🇪 Germany</option>
+  <option value="eng">🏴 England</option>
+  <option value="spa">🇪🇸 Spain</option>
+  <option value="ita">🇮🇹 Italy</option>
+  <option value="por">🇵🇹 Portugal</option>
+  <option value="ned">🇳🇱 Netherlands</option>
+  <option value="bel">🇧🇪 Belgium</option>
+  <option value="usa">🇺🇸 USA</option>
+  <option value="can">🇨🇦 Canada</option>
+  <option value="mex">🇲🇽 Mexico</option>
+  <option value="jpn">🇯🇵 Japan</option>
+  <option value="kor">🇰🇷 South Korea</option>
+  <option value="chn">🇨🇳 China</option>
+  <option value="ind">🇮🇳 India</option>
+  <option value="pak">🇵🇰 Pakistan</option>
+  <option value="ban">🇧🇩 Bangladesh</option>
+  <option value="aus">🇦🇺 Australia</option>
+  <option value="nga">🇳🇬 Nigeria</option>
+  <option value="gha">🇬🇭 Ghana</option>
+  <option value="mar">🇲🇦 Morocco</option>
+  <option value="egy">🇪🇬 Egypt</option>
+  <option value="uru">🇺🇾 Uruguay</option>
+  <option value="col">🇨🇴 Colombia</option>
+</select>
+
+<button onclick="bookSlot()">Book Slot</button>
+
+<p id="status"></p>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+<script>
+  var firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_AUTH_DOMAIN",
+    projectId: "YOUR_PROJECT_ID"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  var db = firebase.firestore();
+
+  function bookSlot() {
+    var slot = document.getElementById("slot").value;
+
+    db.collection("slots").doc(slot).get().then((doc) => {
+      if (doc.exists) {
+        document.getElementById("status").innerText = "❌ Already Booked";
+      } else {
+        db.collection("slots").doc(slot).set({
+          name: document.getElementById("name").value,
+          phone: document.getElementById("phone").value,
+          gameid: document.getElementById("gameid").value
+        });
+
+        document.getElementById("status").innerText = "✅ Booked Successfully";
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
